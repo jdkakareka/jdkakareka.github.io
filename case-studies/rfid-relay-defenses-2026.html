@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>Securing Physical Proximity: RFID Defenses &amp; Relay Attacks | John Kakareka</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">JK</span>
+                <span class="brand-name">John Kakareka</span>
+                <span class="brand-status">bloomington, in</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../case-studies.html" class="nav-link active">Case Studies <span class="nav-count">2</span></a>
+                <a href="../projects.html" class="nav-link">Projects</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../resume.html" class="nav-link">Resume</a>
+                <a href="../contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cmd-trigger" data-open-cmd aria-label="Open quick jump menu">
+                    <span>Jump</span>
+                    <span class="kbd">Ctrl K</span>
+                </button>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="nav-external">GitHub ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <!-- Record Header -->
+        <header class="page-header">
+            <div>
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="../case-studies.html">Case Studies</a>
+                    <span>/</span>
+                    <span>Securing Physical Proximity · Fall 2026</span>
+                </div>
+                <div class="hero-eyebrow" style="margin-bottom: 0.6rem;">
+                    <span class="badge badge-moss"><span class="status-dot"></span> Fall 2026 · Survey Paper</span>
+                    <span class="badge">CSCI-B 430 · Security for Networked Systems</span>
+                    <span class="badge">Group 16</span>
+                </div>
+                <h1 class="page-title">Securing Physical Proximity: A Survey of RFID Defenses and Relay Attacks</h1>
+                <p class="lead">
+                    Evaluating why strong cryptography fails against wireless relay attacks, comparing time-bounded protocols, ambient authentication, and UWB ranging, and proposing reader-side and semi-passive paths to protect everyday unpowered badges.
+                </p>
+            </div>
+            <div class="page-actions">
+                <a href="../assets/Securing_Physical_Proximity_RFID_Survey.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Read Paper (PDF) ↗</a>
+                <a href="../assets/Securing_Physical_Proximity_RFID_Survey.pdf" download class="btn btn-subtle">Download PDF ↓</a>
+            </div>
+        </header>
+
+        <!-- Frappe Number Cards -->
+        <section class="metrics-grid" aria-label="Survey Paper Summary Metrics">
+            <div class="number-card">
+                <span class="label">Course &amp; Term</span>
+                <div class="value">CSCI-B 430</div>
+                <div class="sub">Security for Networked Systems · Fall 2026</div>
+            </div>
+            <div class="number-card">
+                <span class="label">Authors (Group 16)</span>
+                <div class="value">2 Researchers</div>
+                <div class="sub">John Kakareka &amp; Tyler Sepanski</div>
+            </div>
+            <div class="number-card">
+                <span class="label">Defenses Surveyed</span>
+                <div class="value">3 Paradigms</div>
+                <div class="sub">Time Bounds · Ambient Auth · UWB ToF</div>
+            </div>
+            <div class="number-card">
+                <span class="label">Literature Base</span>
+                <div class="value">6 Papers · 13 pp.</div>
+                <div class="sub">IEEE S&amp;P, USENIX, NDSS, SNAMS, Sensors</div>
+            </div>
+        </section>
+
+        <!-- Frappe Underline Section Tabs -->
+        <nav class="frappe-tabs" aria-label="Case Study Sections">
+            <button type="button" class="tab-btn active" data-study-tab="all">All Sections</button>
+            <button type="button" class="tab-btn" data-study-tab="overview">1. Motivation &amp; Problem</button>
+            <button type="button" class="tab-btn" data-study-tab="defenses">2. Surveyed Defenses</button>
+            <button type="button" class="tab-btn" data-study-tab="comparison">3. Threat Model &amp; Trade-offs</button>
+            <button type="button" class="tab-btn" data-study-tab="deliverables">4. Diagrams &amp; Paper PDF</button>
+            <button type="button" class="tab-btn" data-study-tab="future">5. Future Work &amp; References</button>
+        </nav>
+
+        <!-- SECTION 1: MOTIVATION & PROBLEM STATEMENT -->
+        <section id="overview" class="study-section" data-study-section="overview">
+            <div class="study-section-head">
+                <h2>1. Introduction &amp; Motivation</h2>
+                <span class="study-section-tag">CSCI-B 430 · Fall 2026 · Why Payload Encryption Cannot Prove Proximity</span>
+            </div>
+
+            <div class="callout-box">
+                <span class="callout-title">Core Security Problem</span>
+                <p>
+                    Contactless smart cards and RFID badges—used daily across apartment buildings, university classrooms, offices, and Apple Wallet—rely on an implicit assumption: if a valid card responds to a reader, that card must be physically next to the door or terminal. In a <strong>relay attack</strong>, an adversary forwards radio signals across a long distance between a legitimate reader and a victim's card without decrypting anything (Francillon et al., 2011). Because the genuine card handles every cryptographic challenge-response normally, strong payload encryption such as AES does nothing to stop the intrusion.
+                </p>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">Paper Scope &amp; Research Goals</h3>
+                    <p style="font-size: 0.9rem;">
+                        Completed for <strong>CSCI-B 430: Security for Networked Systems</strong> (Fall 2026, Group 16) with co-author <strong>Tyler Sepanski</strong>, this 13-page survey investigates how physical- and protocol-layer attacks bypass cryptographically secure RFID systems.
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        Rather than focusing solely on software-defined smartphone wallets, we specifically examine the real-world tension between security and cost: most everyday building access credentials are <strong>battery-less passive plastic cards</strong> with tight constraints on power, clock precision, and compute.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">RFID Attack Surface Context</h3>
+                    <p style="font-size: 0.9rem;">
+                        RFID has been deployed for over 50 years, with major cipher vulnerabilities first demonstrated in 2008 via algebraic key extraction and card cloning. Beyond outdated encryption schemes, Habrah et al. (2025) catalog channel- and hardware-level threats targeting the wireless link itself:
+                    </p>
+                    <ul class="resume-bullets">
+                        <li>Extended-range skimming and passive eavesdropping on unencrypted card/reader exchanges.</li>
+                        <li>Power-consumption side-channel analysis and man-in-the-middle interception.</li>
+                        <li>RF jamming for denial-of-service and long-distance <strong>relay attacks</strong> using antennas, phones, or custom RF hardware.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SURVEYED DEFENSES -->
+        <section id="defenses" class="study-section" data-study-section="defenses">
+            <div class="study-section-head">
+                <h2>2. Surveyed Defense Techniques</h2>
+                <span class="study-section-tag">Section 2 · Time Bounds, Ambient Authentication &amp; Ultra-Wideband Ranging</span>
+            </div>
+
+            <div class="item-list" style="margin-bottom: 1.5rem;">
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">2.1</span>
+                        <div>
+                            <div class="item-row-title">Time-Bound Protocols: PayPass-RRP, Visa L1 &amp; L1RP (Radu et al., 2022)</div>
+                            <p class="item-row-desc">
+                                Radu et al. demonstrated an EMV relay bypassing both the Apple Pay lock screen and contactless spending limits on an iPhone with a Visa card in Express Transit mode—relaying a £1,000 transaction from a locked iPhone to a retail terminal without merchant involvement. Mastercard's <strong>PayPass-RRP</strong> checks timing at the Application Layer (Level-3, aborting after three consecutive threshold violations), while Visa's Physical-Layer (Level-1) check was bypassed on a rooted Android phone because it relied solely on a card-generated random value. The authors proposed <strong>L1RP</strong> (Level-1 Relay Protection) to defeat software/smartphone relays, which introduce detectable latency by reading messages before forwarding.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta">
+                        <span class="badge badge-moss">Works w/ Passive Cards</span>
+                        <span class="badge badge-clay">Weak to Raw RF Hardware Relay</span>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">2.2</span>
+                        <div>
+                            <div class="item-row-title">Ambient Authentication: EMPAS Acoustic &amp; Mutual Auth (Yang et al., 2022)</div>
+                            <p class="item-row-desc">
+                                Because standard NFC taps leave commands/responses largely unencrypted and lack card-to-reader authentication, <strong>EMPAS</strong> establishes mutual authentication via digital certificates and encrypts subsequent traffic with a shared session key (blocking MitM, skimming, and cloning). At tap onset, a POS accelerometer trigger causes the terminal to emit a random, inaudible high-frequency acoustic signal; both POS terminal and smartphone record ambient audio, and the phone sends an encrypted sample to verify co-location. Fresh randomness per tap prevents replay or cross-location acoustic spoofing.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta">
+                        <span class="badge badge-moss">Blocks RF Hardware Relays</span>
+                        <span class="badge badge-clay">Smartphones Only</span>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">2.3</span>
+                        <div>
+                            <div class="item-row-title">Ultra-Wideband (UWB) Time-of-Flight Ranging (Singh et al., 2018; Anliker et al., 2023)</div>
+                            <p class="item-row-desc">
+                                UWB transmits nanosecond radio pulses and measures speed-of-light Time of Flight (ToF), compensating for responder processing delay and clock-frequency drift, achieving up to <strong>10 cm line-of-sight precision</strong> (Singh et al., 2018). Because radio waves cannot exceed light speed, standard relays fail latency bounds. However, Anliker et al. (2023) demonstrated a lab <strong>Mix-Down attack</strong> against single-sided two-way ranging (SS-TWR) tags: by relaying the signal while shifting the responder's wavelength to mimic a slower clock, an attacker can artificially reduce the measured distance.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta">
+                        <span class="badge badge-moss">10 cm LoS Precision</span>
+                        <span class="badge badge-clay">Mix-Down &amp; Power Cost</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">Why Pure Timing Alone Still Leaves a Gap</h3>
+                    <p style="font-size: 0.9rem;">
+                        Even with Level-1 timing improvements like L1RP, RFID cards and readers exhibit natural manufacturing and propagation variance. Readers must keep a timing margin of error so legitimate taps do not fail.
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        Unlike smartphone relays that decode and re-encode frames, a dedicated <strong>hardware RF relay</strong> forwards the raw analog signal almost instantaneously without interpreting payload content—slipping inside that tolerance window.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">Why Ambient &amp; UWB Exclude Plastic Badges</h3>
+                    <p style="font-size: 0.9rem;">
+                        EMPAS moves proximity proof out of the RF channel into physical sensors, eliminating RF timing margins—but demands a microphone, speaker, accelerometer, and mobile CPU, while proving only shared room vicinity rather than exact distance.
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        UWB provides true physical-layer ranging, yet requires UWB transceivers, high-precision clocks, and active power/compute that battery-less plastic keycards simply do not have.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THREAT MODEL, EQUATION & COMPARISON -->
+        <section id="comparison" class="study-section" data-study-section="comparison">
+            <div class="study-section-head">
+                <h2>3. Threat Model Synthesis &amp; Protocol Comparison</h2>
+                <span class="study-section-tag">Section 2.4 · UWB ToF Math, Assumptions &amp; Residual Gaps</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 1.25rem;">
+                <div class="card">
+                    <h4 style="font-size: 0.98rem; margin-bottom: 0.65rem;">UWB Time-of-Flight Estimation &amp; Relay Check</h4>
+                    <pre class="code-snippet"><code><span class="cm">// Anliker et al. (2023) — True Time of Flight with clock drift (c)</span>
+<span class="kw">T_TOF</span> = (<span class="fn">1 / 2</span>) * ( T_round - (1 - c) * T_reply )
+
+<span class="cm">// Variable definitions from survey Section 2.3:</span>
+<span class="cm">// T_round : Total round-trip time measured by initiator</span>
+<span class="cm">// T_reply : Processing &amp; reply delay reported by responder</span>
+<span class="cm">// c       : Clock speed ratio estimated from RF wave frequency</span>
+
+<span class="kw">if</span> (T_TOF &gt; max_allowed_tof_for_distance) {
+    <span class="fn">reject_session</span>();  <span class="cm">// Exceeds speed-of-light physical bound</span>
+}</code></pre>
+                    <p style="font-size: 0.84rem; margin-top: 0.85rem;">
+                        In a <strong>Mix-Down attack</strong> on single-sided two-way ranging, shifting the carrier wavelength distorts perceived clock drift <code>c</code>, shrinking <code>T_TOF</code> and tricking the initiator into accepting a distant relayed tag as nearby.
+                    </p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="quote-card">
+                        <blockquote>
+                            "Overall, none of the strategies are a complete fix for preventing the possibility of relay attacks, and it is still difficult to address the security of unpowered keycards."
+                        </blockquote>
+                        <cite>Section 2.4 Comparison · Securing Physical Proximity (Fall 2026)</cite>
+                    </div>
+
+                    <div class="card-soft">
+                        <span class="badge badge-clay" style="margin-bottom: 0.5rem;">Shared Threat Model Insight</span>
+                        <h4 style="font-size: 0.98rem; margin-bottom: 0.35rem;">Impersonation Without Key Extraction</h4>
+                        <p style="font-size: 0.86rem;">
+                            Across all surveyed relay vectors, attackers cannot extract secret keys or learn details about the underlying cryptographic algorithm. Instead, they abuse the wireless relay path to borrow the victim's live signing capability—trading off deployment cost, reader hardware upgrades, and card power budgets.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured Comparison Table via ItemList -->
+            <div class="section-header" style="margin-top: 1.5rem;">
+                <h3 style="font-size: 1.1rem;">Side-by-Side Defense Matrix</h3>
+                <span class="badge">Assumptions · Compute · Card Support · Bypass</span>
+            </div>
+
+            <div class="item-list">
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">L1RP</span>
+                        <div>
+                            <div class="item-row-title">Level-1 / Level-3 Timing Checks (PayPass-RRP, Visa L1, L1RP)</div>
+                            <p class="item-row-desc">
+                                <strong>Requirement:</strong> Tight reader/protocol timers; minimal card compute. <strong>Blocks:</strong> Smartphone/software relays that parse &amp; re-transmit frames. <strong>Gap:</strong> Raw analog RF hardware relays still fit inside timing tolerance margins.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">Passive Cards OK</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">EMPAS</span>
+                        <div>
+                            <div class="item-row-title">Ambient Acoustic + Mutual Certificate Authentication</div>
+                            <p class="item-row-desc">
+                                <strong>Requirement:</strong> POS accelerometer + speaker + mic; smartphone mic + CPU + certs. <strong>Blocks:</strong> MitM, skimming, cloning, replay, and RF-only relays. <strong>Gap:</strong> No battery-less RFID support; verifies vicinity, not exact cm distance.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-clay">Powered Phone Req.</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">UWB</span>
+                        <div>
+                            <div class="item-row-title">Ultra-Wideband Time-of-Flight (ToF) Ranging</div>
+                            <p class="item-row-desc">
+                                <strong>Requirement:</strong> UWB transceivers, nanosecond pulse radios, precision clocks, higher power. <strong>Blocks:</strong> Standard distance-expanding relays (10 cm LoS accuracy). <strong>Gap:</strong> Lab Mix-Down wavelength attack on SS-TWR; too power-heavy for passive cards.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-clay">UWB Hardware Req.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: VISUAL DIAGRAMS & PAPER ARTIFACTS -->
+        <section id="deliverables" class="study-section" data-study-section="deliverables">
+            <div class="study-section-head">
+                <h2>4. Architecture Diagrams &amp; Full Paper</h2>
+                <span class="study-section-tag">Click any diagram to expand · Full 13-page survey PDF</span>
+            </div>
+
+            <div class="gallery-grid" style="margin-bottom: 1.5rem;">
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/rfid/relay-threat-model.svg" data-lightbox-caption="Figure 1: RFID Relay Attack Threat Model vs. Cryptographic Assumptions">
+                        <img src="../img/case-study/rfid/relay-threat-model.svg" alt="RFID relay attack threat model diagram">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Fig 01 · Relay Threat Model</h4>
+                        <p>Contrasts direct-tap proximity trust against proxy-emulator signal forwarding over distance.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/rfid/defense-comparison.svg" data-lightbox-caption="Figure 2: Taxonomy Comparing Time Bounds, EMPAS Ambient Auth, and UWB Ranging">
+                        <img src="../img/case-study/rfid/defense-comparison.svg" alt="RFID relay defense comparison diagram">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Fig 02 · Defense Taxonomy</h4>
+                        <p>Side-by-side breakdown of L1RP timing, EMPAS acoustic co-location, and UWB ToF limits.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/rfid/future-architecture.svg" data-lightbox-caption="Figure 3: Proposed Reader-Side RF Fingerprinting &amp; Semi-Passive Badge Paths">
+                        <img src="../img/case-study/rfid/future-architecture.svg" alt="Future RFID proximity defense architecture diagram">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Fig 03 · Proposed Future Paths</h4>
+                        <p>Reader-side L1RP + RF fingerprinting and semi-passive coin-cell/harvesting badges.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge badge-moss" style="margin-bottom: 0.6rem;">Full Survey Deliverable</span>
+                    <h4 style="font-size: 1rem; margin-bottom: 0.4rem;">Securing Physical Proximity: A Survey of RFID Defenses and Relay Attacks</h4>
+                    <p style="font-size: 0.88rem;">
+                        Full 13-page CSCI-B 430 Fall 2026 survey paper authored by Group 16 (John Kakareka &amp; Tyler Sepanski), covering Sections 1–4, the UWB ToF formulation, and full APA bibliography.
+                    </p>
+                    <div class="pill-list" style="margin-top: 0.9rem;">
+                        <a href="../assets/Securing_Physical_Proximity_RFID_Survey.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open 13-Page PDF ↗</a>
+                        <a href="../assets/Securing_Physical_Proximity_RFID_Survey.pdf" download class="btn btn-subtle btn-sm">Download PDF ↓</a>
+                    </div>
+                </div>
+
+                <div class="card-soft">
+                    <span class="badge" style="margin-bottom: 0.6rem;">Transparency Note</span>
+                    <h4 style="font-size: 1rem; margin-bottom: 0.4rem;">AI Usage Disclosure (From Paper)</h4>
+                    <p style="font-size: 0.88rem;">
+                        Consistent with course disclosure requirements, the paper notes that AI was utilized for initial ideation and research exploration, discovering some of the referenced academic papers, and formatting the bibliography citations.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FUTURE WORK, CONCLUSIONS & REFERENCES -->
+        <section id="future" class="study-section" data-study-section="future">
+            <div class="study-section-head">
+                <h2>5. Future Work, Conclusions &amp; References</h2>
+                <span class="study-section-tag">Section 3 &amp; 4 Takeaways · 6 Cited Works</span>
+            </div>
+
+            <div class="reflection-grid" style="margin-bottom: 1.5rem;">
+                <article class="reflection-card">
+                    <h4>Path 1: Reader-Side L1 Timing + RF Fingerprinting</h4>
+                    <p>
+                        Wall-mounted readers have continuous AC/DC power and far more unused compute than passive plastic cards. Physical RFID cards naturally exhibit tiny variations in how they reflect radio signals—the very variations that currently force wide timing margins. If readers profile each card's canonical RF reflection signature alongside Level-1 timing checks to spot relay distortions, organizations can harden access control by upgrading readers without replacing thousands of plastic badges.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Path 2: Semi-Passive Middle-Ground Badges</h4>
+                    <p>
+                        Requiring a charged smartphone is impractical for guests, temporary workers, and large university campuses. Semi-passive badges powered by a coin cell or energy harvesting preserve the standard access-card form factor while enabling tighter hardware timers, better internal clock synchronization, and ultra-low-power UWB ranging—bridging the cost, convenience, and security gap.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Survey Conclusions</h4>
+                    <p>
+                        UWB time-of-flight ranging and ambient acoustic authentication substantially raise the bar against relay attacks compared to cryptography alone, forcing attackers beyond simple signal forwarding. Yet most published defenses target active, powered smartphones rather than the ubiquitous low-power and battery-less RFID credentials securing everyday buildings.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Key Systems Engineering Lesson</h4>
+                    <p>
+                        Security guarantees depend on where trust boundaries sit in the physical stack. Cryptographic challenge-response proves <em>who</em> holds a key, not <em>where</em> they are standing—so network and physical-access designs must explicitly verify the wireless channel and power-budget constraints of real hardware.
+                    </p>
+                </article>
+            </div>
+
+            <div class="section-header">
+                <h3 style="font-size: 1.1rem;">Citations &amp; References (6 Surveyed Works)</h3>
+                <span class="badge">APA Bibliography</span>
+            </div>
+
+            <div class="item-list">
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">R-01</span>
+                        <div>
+                            <div class="item-row-title">Anliker, C., Camurati, G., &amp; Čapkun, S. (2023)</div>
+                            <p class="item-row-desc">Time for change: How clocks break UWB secure ranging. <em>32nd USENIX Security Symposium (USENIX Security 23)</em>, pp. 19–36.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><a href="https://www.usenix.org/conference/usenixsecurity23/presentation/anliker" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">USENIX ↗</a></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">R-02</span>
+                        <div>
+                            <div class="item-row-title">Francillon, A., Danev, B., &amp; Čapkun, S. (2011)</div>
+                            <p class="item-row-desc">Relay attacks on passive keyless entry and start systems in modern cars. <em>18th Annual Network and Distributed System Security Symposium (NDSS 2011)</em>.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><a href="https://www.ndss-symposium.org/ndss2011/relay-attacks-on-passive-keyless-entry-and-start-systems-in-modern-cars/" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">NDSS ↗</a></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">R-03</span>
+                        <div>
+                            <div class="item-row-title">Habrah, R., Hassan, K., Almallah, A., Alkaisi, F., &amp; Kharbat, F. (2025)</div>
+                            <p class="item-row-desc">A systematic literature review on cyber-physical security vulnerabilities in RFID-based access control systems. <em>IEEE SNAMS 2025</em>, pp. 281–288.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><a href="https://doi.org/10.1109/SNAMS67467.2025.11391156" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">DOI ↗</a></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">R-04</span>
+                        <div>
+                            <div class="item-row-title">Radu, A.-I., Chothia, T., Newton, C. J. P., Boureanu, I., &amp; Chen, L. (2022)</div>
+                            <p class="item-row-desc">Practical EMV relay protection. <em>2022 IEEE Symposium on Security and Privacy (SP)</em>, pp. 1737–1756.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><a href="https://doi.org/10.1109/SP46214.2022.9833642" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">DOI ↗</a></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">R-05</span>
+                        <div>
+                            <div class="item-row-title">Singh, M., Leu, P., &amp; Čapkun, S. (2018)</div>
+                            <p class="item-row-desc">UWB with pulse reordering: Securing ranging against relay and physical layer attacks. <em>EasyChair Preprints</em>.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><a href="https://doi.org/10.29007/8v3t" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">DOI ↗</a></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">R-06</span>
+                        <div>
+                            <div class="item-row-title">Yang, M.-H., Luo, J.-N., Vijayalakshmi, M., &amp; Shalinie, S. M. (2022)</div>
+                            <p class="item-row-desc">Contactless credit cards payment fraud protection by ambient authentication. <em>Sensors</em>, 22(5), Article 1989.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><a href="https://doi.org/10.3390/s22051989" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">DOI ↗</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--outline-base);">
+            <a href="../case-studies.html" class="btn btn-subtle">← All Case Studies</a>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <a href="teachit-fall-2026.html" class="btn btn-subtle">Teach IT Case Study</a>
+                <a href="../projects.html" class="btn btn-subtle">Technical Projects</a>
+                <a href="../contact.html" class="btn btn-primary">Get in Touch →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>© 2026 John Kakareka · Indiana University Bloomington</div>
+            <div class="footer-links">
+                <a href="mailto:Jdkakare@iu.edu">Jdkakare@iu.edu</a>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="../resume.html">Resume</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Diagram Lightbox Modal -->
+    <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Diagram preview">
+            <div class="modal-head">
+                <span class="mono" style="font-size: 0.8rem;" id="lightboxCaption">Diagram Preview</span>
+                <button type="button" class="btn btn-subtle btn-sm" id="lightboxClose">Close (Esc)</button>
+            </div>
+            <div class="lightbox-stage">
+                <img id="lightboxImg" src="" alt="Expanded diagram view">
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-subtle btn-sm" id="lightboxPrev">← Previous</button>
+                <span class="mono" id="lightboxCounter">1 / 3</span>
+                <button type="button" class="btn btn-subtle btn-sm" id="lightboxNext">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette Modal -->
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+        <div class="modal-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to page, case study section, or action..." autocomplete="off">
+            <div class="cmd-list" id="cmdList"></div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

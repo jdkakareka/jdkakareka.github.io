@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Comparison of RFID Relay Defense Paradigms">
+  <rect width="960" height="540" rx="12" fill="#1F2421"/>
+  <rect x="24" y="24" width="912" height="492" rx="10" fill="#252C28" stroke="#36403A" stroke-width="1.5"/>
+
+  <text x="48" y="64" fill="#95D5B2" font-family="monospace" font-size="14" font-weight="600">DEFENSE TAXONOMY // TIME BOUNDS VS. AMBIENT AUTH VS. UWB RANGING</text>
+  <text x="48" y="88" fill="#B5BEB8" font-family="sans-serif" font-size="14">Trade-offs Across Layer, Hardware Requirements, and Residual Vulnerabilities</text>
+
+  <!-- Column 1: Time Bounds -->
+  <rect x="48" y="116" width="272" height="372" rx="8" fill="#181C1A" stroke="#52796F" stroke-width="1.5"/>
+  <rect x="48" y="116" width="272" height="44" rx="8" fill="#2D4A3E"/>
+  <text x="184" y="143" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">1. Time-Bound Protocols</text>
+
+  <text x="68" y="186" fill="#95D5B2" font-family="monospace" font-size="11" font-weight="600">MECHANISM</text>
+  <text x="68" y="206" fill="#F7F5F0" font-family="sans-serif" font-size="12.5">PayPass-RRP (L3) &amp; L1RP (Level-1)</text>
+  <text x="68" y="224" fill="#B5BEB8" font-family="sans-serif" font-size="12">Terminates if round-trip latency</text>
+  <text x="68" y="241" fill="#B5BEB8" font-family="sans-serif" font-size="12">exceeds threshold (Radu et al., 2022).</text>
+
+  <text x="68" y="276" fill="#95D5B2" font-family="monospace" font-size="11" font-weight="600">PASSIVE CARD SUPPORT</text>
+  <rect x="68" y="286" width="146" height="24" rx="12" fill="#223029" stroke="#52796F"/>
+  <text x="141" y="302" fill="#95D5B2" font-family="monospace" font-size="11" text-anchor="middle">YES (Standard Cards)</text>
+
+  <text x="68" y="340" fill="#F4A261" font-family="monospace" font-size="11" font-weight="600">REMAINING WEAKNESS</text>
+  <rect x="68" y="352" width="232" height="114" rx="6" fill="#2C221F" stroke="#B85D3B"/>
+  <text x="80" y="374" fill="#F7F5F0" font-family="sans-serif" font-size="12" font-weight="600">Fast Hardware Relays</text>
+  <text x="80" y="394" fill="#D8C4BC" font-family="sans-serif" font-size="11.5">Raw RF repeaters forward signals</text>
+  <text x="80" y="411" fill="#D8C4BC" font-family="sans-serif" font-size="11.5">without parsing bytes, fitting inside</text>
+  <text x="80" y="428" fill="#D8C4BC" font-family="sans-serif" font-size="11.5">natural card/reader timing margins.</text>
+  <text x="80" y="450" fill="#F4A261" font-family="monospace" font-size="10.5">Stops app relays; not RF relays</text>
+
+  <!-- Column 2: Ambient Auth -->
+  <rect x="344" y="116" width="272" height="372" rx="8" fill="#181C1A" stroke="#52796F" stroke-width="1.5"/>
+  <rect x="344" y="116" width="272" height="44" rx="8" fill="#2D4A3E"/>
+  <text x="480" y="143" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">2. Ambient Auth (EMPAS)</text>
+
+  <text x="364" y="186" fill="#95D5B2" font-family="monospace" font-size="11" font-weight="600">MECHANISM</text>
+  <text x="364" y="206" fill="#F7F5F0" font-family="sans-serif" font-size="12.5">Mutual Certs + Acoustic Co-Location</text>
+  <text x="364" y="224" fill="#B5BEB8" font-family="sans-serif" font-size="12">Tap triggers random inaudible audio;</text>
+  <text x="364" y="241" fill="#B5BEB8" font-family="sans-serif" font-size="12">phone &amp; POS match samples (Yang, 2022).</text>
+
+  <text x="364" y="276" fill="#F4A261" font-family="monospace" font-size="11" font-weight="600">PASSIVE CARD SUPPORT</text>
+  <rect x="364" y="286" width="166" height="24" rx="12" fill="#362722" stroke="#B85D3B"/>
+  <text x="447" y="302" fill="#F4A261" font-family="monospace" font-size="11" text-anchor="middle">NO (Smartphones Only)</text>
+
+  <text x="364" y="340" fill="#F4A261" font-family="monospace" font-size="11" font-weight="600">CONSTRAINTS</text>
+  <rect x="364" y="352" width="232" height="114" rx="6" fill="#252C28" stroke="#3E4943"/>
+  <text x="376" y="374" fill="#F7F5F0" font-family="sans-serif" font-size="12" font-weight="600">Sensor &amp; Distance Limits</text>
+  <text x="376" y="394" fill="#B5BEB8" font-family="sans-serif" font-size="11.5">Requires mic, speaker, accelerometer,</text>
+  <text x="376" y="411" fill="#B5BEB8" font-family="sans-serif" font-size="11.5">and mobile CPU. Proves shared</text>
+  <text x="376" y="428" fill="#B5BEB8" font-family="sans-serif" font-size="11.5">room vicinity, not exact distance.</text>
+  <text x="376" y="450" fill="#95D5B2" font-family="monospace" font-size="10.5">Blocks RF-only &amp; replay relays</text>
+
+  <!-- Column 3: UWB Ranging -->
+  <rect x="640" y="116" width="272" height="372" rx="8" fill="#181C1A" stroke="#52796F" stroke-width="1.5"/>
+  <rect x="640" y="116" width="272" height="44" rx="8" fill="#2D4A3E"/>
+  <text x="776" y="143" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">3. Ultra-Wideband (UWB)</text>
+
+  <text x="660" y="186" fill="#95D5B2" font-family="monospace" font-size="11" font-weight="600">MECHANISM</text>
+  <text x="660" y="206" fill="#F7F5F0" font-family="sans-serif" font-size="12.5">Nanosecond Pulses &amp; ToF Ranging</text>
+  <text x="660" y="224" fill="#B5BEB8" font-family="sans-serif" font-size="12">Up to 10 cm line-of-sight precision</text>
+  <text x="660" y="241" fill="#B5BEB8" font-family="sans-serif" font-size="12">via speed-of-light ToF (Singh, 2018).</text>
+
+  <text x="660" y="276" fill="#F4A261" font-family="monospace" font-size="11" font-weight="600">PASSIVE CARD SUPPORT</text>
+  <rect x="660" y="286" width="184" height="24" rx="12" fill="#362722" stroke="#B85D3B"/>
+  <text x="752" y="302" fill="#F4A261" font-family="monospace" font-size="11" text-anchor="middle">NO (Precision Clocks Req.)</text>
+
+  <text x="660" y="340" fill="#F4A261" font-family="monospace" font-size="11" font-weight="600">REMAINING WEAKNESS</text>
+  <rect x="660" y="352" width="232" height="114" rx="6" fill="#2C221F" stroke="#B85D3B"/>
+  <text x="672" y="374" fill="#F7F5F0" font-family="sans-serif" font-size="12" font-weight="600">Mix-Down Clock Attack</text>
+  <text x="672" y="394" fill="#D8C4BC" font-family="sans-serif" font-size="11.5">Alters response wavelength to spoof</text>
+  <text x="672" y="411" fill="#D8C4BC" font-family="sans-serif" font-size="11.5">a slow responder clock, shrinking</text>
+  <text x="672" y="428" fill="#D8C4BC" font-family="sans-serif" font-size="11.5">measured distance (Anliker, 2023).</text>
+  <text x="672" y="450" fill="#F4A261" font-family="monospace" font-size="10.5">Lab attack on SS-TWR tags</text>
+</svg>

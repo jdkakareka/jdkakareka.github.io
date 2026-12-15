@@ -22,7 +22,7 @@
 
             <nav class="site-nav" aria-label="Primary">
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="case-studies.html" class="nav-link active">Case Studies <span class="nav-count">1</span></a>
+                <a href="case-studies.html" class="nav-link active">Case Studies <span class="nav-count">2</span></a>
                 <a href="projects.html" class="nav-link">Projects</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="resume.html" class="nav-link">Resume</a>
@@ -49,28 +49,69 @@
                 </div>
                 <h1 class="page-title">Case Studies</h1>
                 <p class="lead">
-                    Write-ups on team projects, client requirements, how we organized the work, real deliverables, and what I would change next time.
+                    Deep-dive write-ups on network security research, team projects, client requirements, deliverables, and engineering takeaways.
                 </p>
             </div>
             <div class="page-actions">
-                <a href="case-studies/teachit-fall-2026.html" class="btn btn-primary">Open Fall 2026 Study →</a>
+                <a href="case-studies/rfid-relay-defenses-2026.html" class="btn btn-primary">Open RFID Security Study →</a>
+                <a href="case-studies/teachit-fall-2026.html" class="btn btn-subtle">Open Teach IT Study →</a>
             </div>
         </header>
 
         <!-- Frappe-style Filter Toolbar -->
         <div class="toolbar">
             <div class="segmented-tabs" role="tablist" aria-label="Filter case studies">
-                <button type="button" class="seg-btn active" data-filter="all">All (1)</button>
+                <button type="button" class="seg-btn active" data-filter="all">All (2)</button>
+                <button type="button" class="seg-btn" data-filter="security">Network Security</button>
                 <button type="button" class="seg-btn" data-filter="teachit">Teach IT</button>
                 <button type="button" class="seg-btn" data-filter="robotics">Robotics &amp; STEM</button>
             </div>
             <div class="search-input-wrap">
-                <input type="search" class="search-input" id="caseStudySearch" placeholder="Filter by client, tool, or semester..." aria-label="Filter case studies">
+                <input type="search" class="search-input" id="caseStudySearch" placeholder="Filter by topic, course, tool, or semester..." aria-label="Filter case studies">
             </div>
         </div>
 
-        <!-- Featured Case Study Card -->
-        <section class="section-block" data-filter-container>
+        <!-- Featured Case Study Cards -->
+        <section class="section-block" data-filter-container style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <article class="featured-study" data-filter-item data-tags="all security" data-search="rfid relay attack physical proximity uwb empax empas l1rp csci-b 430 network security fall 2026 survey paper">
+                <div class="featured-study-grid">
+                    <div>
+                        <div class="hero-eyebrow">
+                            <span class="badge badge-moss"><span class="status-dot"></span> Completed · Fall 2026</span>
+                            <span class="badge">CSCI-B 430 · Security for Networked Systems</span>
+                        </div>
+                        <h2 class="serif-heading" style="font-size: 1.65rem; margin-bottom: 0.45rem;">
+                            Securing Physical Proximity: A Survey of RFID Defenses and Relay Attacks
+                        </h2>
+                        <p style="font-size: 0.9rem; color: var(--accent-clay); font-weight: 500; margin-bottom: 0.9rem;">
+                            Group 16 Research Survey (John Kakareka &amp; Tyler Sepanski) · Fall 2026 · 13 Pages
+                        </p>
+                        <p>
+                            Surveys how wireless-channel relay attacks defeat strong cryptography (including a £1,000 locked-iPhone EMV Express Transit relay) and evaluates Level-1 timing (L1RP), acoustic ambient authentication (EMPAS), and Ultra-Wideband (UWB) Time-of-Flight ranging alongside reader-side RF fingerprinting and semi-passive badge directions.
+                        </p>
+                        <div class="pill-list" style="margin: 1rem 0 1.25rem;">
+                            <span class="badge">RFID / EMV</span>
+                            <span class="badge">L1RP Timing</span>
+                            <span class="badge">EMPAS Ambient Auth</span>
+                            <span class="badge">UWB ToF &amp; Mix-Down</span>
+                            <span class="badge">6 Peer-Reviewed Citations</span>
+                        </div>
+                        <div class="hero-cta">
+                            <a href="case-studies/rfid-relay-defenses-2026.html" class="btn btn-primary">Read Full Case Study →</a>
+                            <a href="assets/Securing_Physical_Proximity_RFID_Survey.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">Survey Paper (PDF)</a>
+                        </div>
+                    </div>
+
+                    <div class="slide-preview-card">
+                        <img src="img/case-study/rfid/relay-threat-model.svg" alt="RFID relay attack threat model diagram">
+                        <div class="slide-caption">
+                            <span>Survey Architecture · Fig 1 of 3</span>
+                            <a href="case-studies/rfid-relay-defenses-2026.html#deliverables" class="text-link">View Diagrams →</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
             <article class="featured-study" data-filter-item data-tags="all teachit robotics" data-search="teach it lincoln street jack eads boys girls club bloomington fall 2026 edison edscratch robotics">
                 <div class="featured-study-grid">
                     <div>
@@ -137,7 +178,24 @@
                     </div>
                 </a>
 
-                <a href="projects.html#lightup-honeypot" class="item-row" data-filter-item data-tags="all" data-search="lightuphoneypot honeypot cowrie azure udp security systems">
+                <a href="case-studies/rfid-relay-defenses-2026.html" class="item-row" data-filter-item data-tags="all security" data-search="rfid relay attack physical proximity uwb empas l1rp csci-b 430 network security fall 2026">
+                    <div class="item-row-main">
+                        <span class="item-row-index">CS-02</span>
+                        <div>
+                            <div class="item-row-title">Securing Physical Proximity: A Survey of RFID Defenses and Relay Attacks</div>
+                            <p class="item-row-desc">
+                                CSCI-B 430 Fall 2026 survey paper: relay threat models against AES/EMV, L1RP vs. EMPAS vs. UWB Time-of-Flight comparison, Mix-Down attack analysis, and reader-side future work.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta">
+                        <span class="badge badge-moss">Fall 2026</span>
+                        <span class="badge">Network Security</span>
+                        <span class="btn btn-subtle btn-sm">Open →</span>
+                    </div>
+                </a>
+
+                <a href="projects.html#lightup-honeypot" class="item-row" data-filter-item data-tags="all security" data-search="lightuphoneypot honeypot cowrie azure udp security systems">
                     <div class="item-row-main">
                         <span class="item-row-index" style="background-color: var(--surface-subtle); color: var(--ink-muted);">SYS</span>
                         <div>

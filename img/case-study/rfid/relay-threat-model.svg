@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="RFID Relay Attack Threat Model vs. Cryptographic Assumptions">
+  <rect width="960" height="540" rx="12" fill="#1F2421"/>
+  <rect x="24" y="24" width="912" height="492" rx="10" fill="#252C28" stroke="#36403A" stroke-width="1.5"/>
+
+  <text x="48" y="64" fill="#95D5B2" font-family="monospace" font-size="14" font-weight="600">CSCI-B 430 SURVEY // RFID RELAY ATTACK THREAT MODEL</text>
+  <text x="48" y="88" fill="#B5BEB8" font-family="sans-serif" font-size="14">Why AES &amp; EMV Cryptography Alone Do Not Verify Physical Proximity</text>
+
+  <!-- Normal Assumption Strip -->
+  <rect x="48" y="112" width="864" height="114" rx="8" fill="#181C1A" stroke="#2D4A3E" stroke-width="1.5"/>
+  <text x="68" y="140" fill="#95D5B2" font-family="monospace" font-size="12" font-weight="600">DESIGN ASSUMPTION: DIRECT PROXIMITY (&lt; 10 CM)</text>
+
+  <rect x="68" y="156" width="210" height="52" rx="6" fill="#2D4A3E" stroke="#52796F"/>
+  <text x="173" y="180" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Legitimate RFID Card</text>
+  <text x="173" y="198" fill="#D8E2DC" font-family="monospace" font-size="11" text-anchor="middle">Passive · Valid AES Key</text>
+
+  <line x1="278" y1="182" x2="380" y2="182" stroke="#95D5B2" stroke-width="2"/>
+  <polygon points="380,177 390,182 380,187" fill="#95D5B2"/>
+  <text x="334" y="172" fill="#95D5B2" font-family="monospace" font-size="11" text-anchor="middle">RF Tap</text>
+
+  <rect x="390" y="156" width="220" height="52" rx="6" fill="#2D4A3E" stroke="#52796F"/>
+  <text x="500" y="180" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Door / POS Reader</text>
+  <text x="500" y="198" fill="#D8E2DC" font-family="monospace" font-size="11" text-anchor="middle">Challenge-Response OK</text>
+
+  <rect x="646" y="156" width="246" height="52" rx="6" fill="#223029" stroke="#3E574B"/>
+  <text x="769" y="179" fill="#95D5B2" font-family="monospace" font-size="11.5" font-weight="600" text-anchor="middle">IMPLICIT TRUST ASSUMPTION</text>
+  <text x="769" y="197" fill="#D8E2DC" font-family="sans-serif" font-size="12" text-anchor="middle">Valid crypto = card is at the door</text>
+
+  <!-- Relay Attack Reality -->
+  <rect x="48" y="246" width="864" height="244" rx="8" fill="#181C1A" stroke="#B85D3B" stroke-width="1.5"/>
+  <text x="68" y="276" fill="#F4A261" font-family="monospace" font-size="12" font-weight="600">RELAY ATTACK REALITY: WIRELESS CHANNEL EXPLOIT (NO DECRYPTION NEEDED)</text>
+
+  <!-- Victim Card -->
+  <rect x="68" y="302" width="176" height="92" rx="8" fill="#2F3833" stroke="#52796F" stroke-width="1.5"/>
+  <text x="156" y="334" fill="#F7F5F0" font-family="sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Victim Card / Phone</text>
+  <text x="156" y="356" fill="#B5BEB8" font-family="monospace" font-size="11" text-anchor="middle">Locked iPhone / Badge</text>
+  <text x="156" y="376" fill="#95D5B2" font-family="monospace" font-size="11" text-anchor="middle">Signs real challenge</text>
+
+  <!-- Arrow 1 -->
+  <line x1="244" y1="348" x2="294" y2="348" stroke="#F4A261" stroke-width="2"/>
+  <polygon points="294,343 304,348 294,353" fill="#F4A261"/>
+
+  <!-- Leech / Proxy -->
+  <rect x="304" y="302" width="166" height="92" rx="8" fill="#362722" stroke="#B85D3B" stroke-width="1.5"/>
+  <text x="387" y="334" fill="#F7F5F0" font-family="sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Attacker Proxy</text>
+  <text x="387" y="356" fill="#F4A261" font-family="monospace" font-size="11" text-anchor="middle">Near Victim (Skims RF)</text>
+  <text x="387" y="376" fill="#D8C4BC" font-family="monospace" font-size="10.5" text-anchor="middle">Hardware / Phone Relay</text>
+
+  <!-- Long Distance Tunnel -->
+  <line x1="470" y1="348" x2="546" y2="348" stroke="#B85D3B" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polygon points="546,343 556,348 546,353" fill="#B85D3B"/>
+  <text x="513" y="332" fill="#F4A261" font-family="monospace" font-size="10.5" text-anchor="middle">Extended RF</text>
+  <text x="513" y="368" fill="#F4A261" font-family="monospace" font-size="10.5" text-anchor="middle">/ Network</text>
+
+  <!-- Ghost / Mule -->
+  <rect x="556" y="302" width="166" height="92" rx="8" fill="#362722" stroke="#B85D3B" stroke-width="1.5"/>
+  <text x="639" y="334" fill="#F7F5F0" font-family="sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Attacker Emulator</text>
+  <text x="639" y="356" fill="#F4A261" font-family="monospace" font-size="11" text-anchor="middle">At Target Reader</text>
+  <text x="639" y="376" fill="#D8C4BC" font-family="monospace" font-size="10.5" text-anchor="middle">Forwards raw response</text>
+
+  <!-- Arrow 3 -->
+  <line x1="722" y1="348" x2="762" y2="348" stroke="#F4A261" stroke-width="2"/>
+  <polygon points="762,343 772,348 762,353" fill="#F4A261"/>
+
+  <!-- Target Reader -->
+  <rect x="772" y="302" width="120" height="92" rx="8" fill="#2F3833" stroke="#52796F" stroke-width="1.5"/>
+  <text x="832" y="334" fill="#F7F5F0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Target Reader</text>
+  <text x="832" y="356" fill="#95D5B2" font-family="monospace" font-size="11" text-anchor="middle">Access Granted</text>
+  <text x="832" y="376" fill="#F4A261" font-family="monospace" font-size="10.5" text-anchor="middle">£1,000 EMV Demo</text>
+
+  <!-- Bottom Takeaway Bar -->
+  <rect x="68" y="416" width="824" height="52" rx="6" fill="#252C28" stroke="#36403A"/>
+  <text x="86" y="439" fill="#F7F5F0" font-family="sans-serif" font-size="12.5" font-weight="600">Key Insight (Francillon et al., 2011; Radu et al., 2022):</text>
+  <text x="86" y="457" fill="#B5BEB8" font-family="sans-serif" font-size="12">Because the genuine card still computes valid AES/EMV responses, encryption alone cannot detect distance.</text>
+</svg>
