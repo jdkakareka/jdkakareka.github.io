@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>Case Studies | John Kakareka</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">JK</span>
+                <span class="brand-name">John Kakareka</span>
+                <span class="brand-status">bloomington, in</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="case-studies.html" class="nav-link active">Case Studies <span class="nav-count">1</span></a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cmd-trigger" data-open-cmd aria-label="Open quick jump menu">
+                    <span>Jump</span>
+                    <span class="kbd">Ctrl K</span>
+                </button>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="nav-external">GitHub ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <header class="page-header">
+            <div>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Case Studies</span>
+                </div>
+                <h1 class="page-title">Case Studies</h1>
+                <p class="lead">
+                    Write-ups on team projects, client requirements, how we organized the work, real deliverables, and what I would change next time.
+                </p>
+            </div>
+            <div class="page-actions">
+                <a href="case-studies/teachit-fall-2026.html" class="btn btn-primary">Open Fall 2026 Study →</a>
+            </div>
+        </header>
+
+        <!-- Frappe-style Filter Toolbar -->
+        <div class="toolbar">
+            <div class="segmented-tabs" role="tablist" aria-label="Filter case studies">
+                <button type="button" class="seg-btn active" data-filter="all">All (1)</button>
+                <button type="button" class="seg-btn" data-filter="teachit">Teach IT</button>
+                <button type="button" class="seg-btn" data-filter="robotics">Robotics &amp; STEM</button>
+            </div>
+            <div class="search-input-wrap">
+                <input type="search" class="search-input" id="caseStudySearch" placeholder="Filter by client, tool, or semester..." aria-label="Filter case studies">
+            </div>
+        </div>
+
+        <!-- Featured Case Study Card -->
+        <section class="section-block" data-filter-container>
+            <article class="featured-study" data-filter-item data-tags="all teachit robotics" data-search="teach it lincoln street jack eads boys girls club bloomington fall 2026 edison edscratch robotics">
+                <div class="featured-study-grid">
+                    <div>
+                        <div class="hero-eyebrow">
+                            <span class="badge badge-moss"><span class="status-dot"></span> Completed · Fall 2026</span>
+                            <span class="badge">IU Teach IT (INFO I389/I489 · CS Y390)</span>
+                        </div>
+                        <h2 class="serif-heading" style="font-size: 1.65rem; margin-bottom: 0.45rem;">
+                            Teach IT: Lincoln Street Boys &amp; Girls Club Robotics
+                        </h2>
+                        <p style="font-size: 0.9rem; color: var(--accent-clay); font-weight: 500; margin-bottom: 0.9rem;">
+                            Boys &amp; Girls Clubs of Bloomington (Jack Eads Club) · Aug to Dec 2026
+                        </p>
+                        <p>
+                            Over the Fall 2026 semester, our 5-person IU Teach IT team planned and taught weekly 1-hour Edison robotics and EdScratch classes for elementary students (grades 3 to 5) at the Lincoln Street club. As the returning intern on the team, I rotated through weekly facilitation roles, helped students debug code 1-on-1, and built the full Lesson 8 "Robot Dance Battle &amp; Light Show" session plan and 14-slide deck.
+                        </p>
+                        <div class="pill-list" style="margin: 1rem 0 1.25rem;">
+                            <span class="badge">Edison V2/V3</span>
+                            <span class="badge">EdScratch</span>
+                            <span class="badge">Teams Planner Kanban</span>
+                            <span class="badge">Indiana CS Standards 3-5</span>
+                            <span class="badge">10 to 11 Club Sessions</span>
+                        </div>
+                        <div class="hero-cta">
+                            <a href="case-studies/teachit-fall-2026.html" class="btn btn-primary">Read Full Case Study →</a>
+                            <a href="assets/Lesson8_Robot_Dance_Battle_Slides.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">Lesson 8 Slides (PDF)</a>
+                            <a href="assets/Lesson8_Session_Plan.docx" download class="btn btn-subtle">Session Plan (.docx)</a>
+                        </div>
+                    </div>
+
+                    <div class="slide-preview-card">
+                        <img src="img/case-study/lesson8/Slide1.PNG" alt="Lesson 8 Robot Dance Battle and Light Show title slide">
+                        <div class="slide-caption">
+                            <span>Lesson 8 Deck · Slide 1 of 14</span>
+                            <a href="case-studies/teachit-fall-2026.html#deliverables" class="text-link">View Deck →</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Structured Index List (Ready for Future Case Studies) -->
+        <section class="section-block">
+            <div class="section-header">
+                <h2>Case Study Directory</h2>
+                <span class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">Structured for multi-semester &amp; engineering studies</span>
+            </div>
+
+            <div class="item-list">
+                <a href="case-studies/teachit-fall-2026.html" class="item-row" data-filter-item data-tags="all teachit robotics" data-search="teach it lincoln street boys girls club fall 2026 edison robotics">
+                    <div class="item-row-main">
+                        <span class="item-row-index">CS-01</span>
+                        <div>
+                            <div class="item-row-title">Teach IT: Lincoln Street Boys &amp; Girls Club Robotics</div>
+                            <p class="item-row-desc">
+                                Fall 2026 semester clinic: client scope of work, 2-week Agile sprint workflow, 9-lesson EdScratch curriculum, Lesson 8 artifacts, and full reflection.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta">
+                        <span class="badge badge-moss">Fall 2026</span>
+                        <span class="badge">5-Person Team</span>
+                        <span class="btn btn-subtle btn-sm">Open →</span>
+                    </div>
+                </a>
+
+                <a href="projects.html#lightup-honeypot" class="item-row" data-filter-item data-tags="all" data-search="lightuphoneypot honeypot cowrie azure udp security systems">
+                    <div class="item-row-main">
+                        <span class="item-row-index" style="background-color: var(--surface-subtle); color: var(--ink-muted);">SYS</span>
+                        <div>
+                            <div class="item-row-title">Honeypot RGB Threat Board (LightUpHoneyPot): Architecture Summary</div>
+                            <p class="item-row-desc">
+                                Real-time Cowrie SSH/Telnet telemetry on Azure VPS piped to a 10-panel physical UDP threat matrix. Full engineering write-up in Projects.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta">
+                        <span class="badge badge-clay">Nov 2026</span>
+                        <span class="badge">Security / UDP</span>
+                        <span class="btn btn-subtle btn-sm">View in Projects →</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>© 2026 John Kakareka · Indiana University Bloomington</div>
+            <div class="footer-links">
+                <a href="mailto:Jdkakare@iu.edu">Jdkakare@iu.edu</a>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+        <div class="modal-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to page, case study section, or action..." autocomplete="off">
+            <div class="cmd-list" id="cmdList"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>Teach IT Fall 2026 Case Study | John Kakareka</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">JK</span>
+                <span class="brand-name">John Kakareka</span>
+                <span class="brand-status">bloomington, in</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../case-studies.html" class="nav-link active">Case Studies <span class="nav-count">1</span></a>
+                <a href="../projects.html" class="nav-link">Projects</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../resume.html" class="nav-link">Resume</a>
+                <a href="../contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cmd-trigger" data-open-cmd aria-label="Open quick jump menu">
+                    <span>Jump</span>
+                    <span class="kbd">Ctrl K</span>
+                </button>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="nav-external">GitHub ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <!-- Record Header -->
+        <header class="page-header">
+            <div>
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="../case-studies.html">Case Studies</a>
+                    <span>/</span>
+                    <span>Teach IT · Fall 2026</span>
+                </div>
+                <div class="hero-eyebrow" style="margin-bottom: 0.6rem;">
+                    <span class="badge badge-moss"><span class="status-dot"></span> Fall 2026 · Completed</span>
+                    <span class="badge">SERVE IT / Teach IT · Lincoln2 Robotics</span>
+                </div>
+                <h1 class="page-title">Teach IT: Lincoln Street Boys &amp; Girls Club Robotics</h1>
+                <p class="lead">
+                    Planning, testing, and teaching a semester-long Edison robotics and EdScratch curriculum for grades 3 to 5 at the Boys &amp; Girls Clubs of Bloomington (Lincoln Street / Jack Eads Club).
+                </p>
+            </div>
+            <div class="page-actions">
+                <a href="../assets/Lesson8_Robot_Dance_Battle_Slides.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Lesson 8 Slides (PDF)</a>
+                <a href="../assets/Lesson8_Session_Plan.docx" download class="btn btn-subtle">Lesson 8 Plan (.docx)</a>
+            </div>
+        </header>
+
+        <!-- Frappe Number Cards -->
+        <section class="metrics-grid" aria-label="Project Summary Metrics">
+            <div class="number-card">
+                <span class="label">Dates</span>
+                <div class="value">Aug to Dec 2026</div>
+                <div class="sub">15-week semester · Weeks 3 to 13</div>
+            </div>
+            <div class="number-card">
+                <span class="label">Team</span>
+                <div class="value">5 Students</div>
+                <div class="sub">2 Team Leads · 3 Interns</div>
+            </div>
+            <div class="number-card">
+                <span class="label">Sessions Run</span>
+                <div class="value">10 to 11 Shifts</div>
+                <div class="sub">1-hour weekly club blocks</div>
+            </div>
+            <div class="number-card">
+                <span class="label">Sprint Cadence</span>
+                <div class="value">2-Week Sprints</div>
+                <div class="sub">Teams Planner Kanban + Retros</div>
+            </div>
+        </section>
+
+        <!-- Frappe Underline Section Tabs (All visible by default for full rubric review, or filter by section) -->
+        <nav class="frappe-tabs" aria-label="Case Study Sections">
+            <button type="button" class="tab-btn active" data-study-tab="all">All Sections</button>
+            <button type="button" class="tab-btn" data-study-tab="overview">1. Project Overview</button>
+            <button type="button" class="tab-btn" data-study-tab="client">2. Client Description</button>
+            <button type="button" class="tab-btn" data-study-tab="process">3. Process &amp; Skills</button>
+            <button type="button" class="tab-btn" data-study-tab="deliverables">4. Deliverables &amp; Slides</button>
+            <button type="button" class="tab-btn" data-study-tab="reflection">5. Final Reflection</button>
+        </nav>
+
+        <!-- SECTION 1: PROJECT OVERVIEW -->
+        <section id="overview" class="study-section" data-study-section="overview">
+            <div class="study-section-head">
+                <h2>1. Project Overview</h2>
+                <span class="study-section-tag">Aug 30 to Dec 15, 2026 · Problem, Team &amp; My Role</span>
+            </div>
+
+            <div class="callout-box">
+                <span class="callout-title">Problem Statement</span>
+                <p>
+                    After-school programs like the Lincoln Street Boys &amp; Girls Club serve kids with huge differences in age, attention span, and prior tech exposure, all inside a noisy shared room after a full day of school. If a coding activity requires student logins, long setup, or abstract syntax on day one, kids tune out fast. Our job was to give them a reliable, zero-login, hands-on robotics progression where every student could get an Edison robot moving, sensing, and responding within a single 1-hour session.
+                </p>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">Team &amp; What We Were Asked to Do</h3>
+                    <p style="font-size: 0.9rem;">
+                        I worked on the <strong>Lincoln2 Robotics</strong> team inside Indiana University's <strong>SERVE IT / Teach IT</strong> clinic (INFO I389 / I489 / CS Y390), led by director <strong>Una Thacker</strong>. Our active 5-person team had two Team Leads (<strong>Brina Idler</strong> and <strong>Reid Trammel</strong>) and three interns (<strong>Sanyukta Kapure</strong>, <strong>Zack Taylor</strong>, and me as the returning intern after working at the Crestmont club in Spring 2026).
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        Together, we were responsible for planning, rehearsing, and delivering 10 to 11 weekly 1-hour robotics sessions at the club, keeping client emails going out at least 48 hours ahead, managing our work in 2-week sprints, writing original full session plans and slide decks for the Teach IT lesson library, and presenting an end-of-semester poster.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">What My Specific Part Entailed</h3>
+                    <p style="font-size: 0.9rem;">
+                        Because I had already done a semester of Teach IT at Crestmont, I helped our newer teammates get comfortable with how after-school shifts actually play out on the floor. Across the semester I:
+                    </p>
+                    <ul class="resume-bullets">
+                        <li>Rotated into weekly teaching and activity-owner slots (Activity Owner 2 in Week 3, Slides 9 to 12 on Lesson 3, Slides 7 to 9 on Lessons 5, 6, and 7, Slides 1 to 3 on Lesson 8, and Slides 13 to 15 for the Week 13 Graduation Celebration).</li>
+                        <li>Researched, wrote, and formatted my full original 1-hour <strong>Lesson 8: Robot Dance Battle &amp; Light Show</strong> session plan (aligned to Indiana CS Standards for Grades 3 to 5) and its 14-slide presentation deck.</li>
+                        <li>Worked 1-on-1 with students during coding blocks to help them debug EdScratch programs, cables, and sensors in real time.</li>
+                        <li>Contributed talking points and session takeaways for our 24"×36" Fall 2026 End-of-Year Poster.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CLIENT DESCRIPTION -->
+        <section id="client" class="study-section" data-study-section="client">
+            <div class="study-section-head">
+                <h2>2. Client Description &amp; Scope of Work</h2>
+                <span class="study-section-tag">Boys &amp; Girls Clubs of Bloomington · Lincoln Street / Jack Eads Club</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">About the Agency</h3>
+                    <p style="font-size: 0.9rem;">
+                        Our client was the <strong>Boys &amp; Girls Clubs of Bloomington (BGCB)</strong>, specifically the <strong>Lincoln Street Club</strong> at 311 S. Lincoln Street (about a mile from Luddy Hall), which was renamed <strong>The Jack Eads Club</strong> in 2026. BGCB is a 501(c)(3) nonprofit that has served Monroe and Owen County youth since 1956, reaching over 700 kids daily across four clubhouses and Camp Rock.
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        The Lincoln Street clubhouse serves youth ages 5 to 18 from 18 local schools during after-school hours (3:00 to 7:00 PM, Mon to Fri) for a $20/year membership fee. All programming connects to three pillars: <strong>Healthy Lifestyles</strong>, <strong>Academic Success</strong>, and <strong>Good Character &amp; Active Citizenship</strong>.
+                    </p>
+                    <div class="pill-list" style="margin-top: 0.9rem;">
+                        <a href="https://bgcbloomington.org/" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">bgcbloomington.org ↗</a>
+                        <a href="https://bgcbloomington.org/lincolnstreet/" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Lincoln Street / Jack Eads Club ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">Client Needs &amp; Why They Needed This</h3>
+                    <p style="font-size: 0.9rem;">
+                        From our agency research and Scope of Work, the club operates at up to a 1:20 adult-to-child ratio with kids cycling between homework, gym, and activity rooms. Regular club staff didn't have the extra hours or dedicated robotics hardware/curriculum to run weekly computer science workshops on their own.
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        They needed a partner team to bring in ready-to-run, 1-hour STEM sessions that fit directly under their <strong>Academic Success</strong> goal, meaning:
+                    </p>
+                    <ul class="resume-bullets">
+                        <li>Zero student accounts, usernames, or passwords to manage.</li>
+                        <li>Hands-on physical computing (Edison robots + EdScratch) instead of kids passively staring at screens.</li>
+                        <li>Built-in backup plans in case Chromebooks lose Wi-Fi, robots run low on battery, or room energy spikes.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PROCESS, CURRICULUM & SKILLS -->
+        <section id="process" class="study-section" data-study-section="process">
+            <div class="study-section-head">
+                <h2>3. Process, Approach &amp; Skills Used</h2>
+                <span class="study-section-tag">Agile 2-Week Sprints · 9-Lesson Progression · Tools</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 1.25rem;">
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.6rem;">How Our Team Worked</h3>
+                    <p style="font-size: 0.9rem;">
+                        We ran the semester on a <strong>2-week Agile sprint cycle</strong> inside Microsoft Teams. Every sprint started with task planning on a <strong>Microsoft Planner Kanban board</strong> and wrapped with a sprint retrospective on <strong>Teams Whiteboard</strong>.
+                    </p>
+                    <p style="font-size: 0.9rem;">
+                        Each week followed a consistent loop: we divided slide sections during our prep meeting, Reid sent the 48-hour heads-up email to club staff, we verified robot charge and pre-loaded <code>edscratchapp.com</code> before kids arrived, ran the 1-hour session (Icebreaker → Quick Review → Live Demo &amp; Prediction → Guided Activity → Challenge → Debrief), and noted what needed adjusting for the next lesson.
+                    </p>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-head">
+                        <h4>60-Minute Session Pacing Breakdown</h4>
+                        <span class="badge" style="white-space: nowrap;">60-Min Block</span>
+                    </div>
+                    <div id="sessionTimeChart" class="chart-mount" aria-label="Bar chart showing minutes allocated per part of a 60-minute robotics session"></div>
+                </div>
+            </div>
+
+            <!-- Curriculum Progression List (Frappe ItemListRow) -->
+            <div class="section-header" style="margin-top: 1.5rem;">
+                <h3 style="font-size: 1.1rem;">Fall 2026 Curriculum Arc (Weeks 3 to 13)</h3>
+                <span class="badge">Indiana CS Standards 3-5.DI.1, 3-5.CD.2, 3-5.PA.1 to 3</span>
+            </div>
+
+            <div class="item-list" style="margin-bottom: 1.5rem;">
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 03</span>
+                        <div>
+                            <div class="item-row-title">Lesson 1: Meet Edison the Robot</div>
+                            <p class="item-row-desc">First hardware tour, running initial block code, and the "change 1 thing" exploration challenge.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">My Role: Activity Owner 2</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 04</span>
+                        <div>
+                            <div class="item-row-title">Lesson 2: Making Edison Move on Purpose</div>
+                            <p class="item-row-desc">Controlling drive direction, distance in centimeters, and turn angles instead of random movement.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge">Drive &amp; Turns</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 05</span>
+                        <div>
+                            <div class="item-row-title">Lesson 3: Patterns &amp; Loops</div>
+                            <p class="item-row-desc">Replacing repetitive single-move blocks with repeat loops to build geometric shapes cleanly.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">My Role: Slides 9 to 12</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 06-08</span>
+                        <div>
+                            <div class="item-row-title">Lesson 4: Introducing EdScratch (Fall Break Adjustment)</div>
+                            <p class="item-row-desc">Event-driven start blocks and full EdScratch environment transition, paced around the Week 7 Fall Break.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge">EdScratch</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 09</span>
+                        <div>
+                            <div class="item-row-title">Lesson 5: Making Music with EdScratch</div>
+                            <p class="item-row-desc">Programming tempo, musical notes, and looping beats so students turned Edison into a tiny composer.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">My Role: Slides 7 to 9</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 10</span>
+                        <div>
+                            <div class="item-row-title">Lesson 6: Using if/else and Logic</div>
+                            <p class="item-row-desc">Code prediction prompts and obstacle-detection conditionals using Edison's infrared beam.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">My Role: Slides 7 to 9</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 11</span>
+                        <div>
+                            <div class="item-row-title">Lesson 7: Forever Loops &amp; Wait Until</div>
+                            <p class="item-row-desc">Sensor polling with "Red Light, Green Light" (clap trigger) and a patrolling "Robot Guard Dog."</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">My Role: Slides 7 to 9</span></div>
+                </div>
+
+                <div class="item-row" style="background-color: var(--surface-card-soft);">
+                    <div class="item-row-main">
+                        <span class="item-row-index" style="background-color: var(--accent-clay-soft); color: var(--accent-clay);">WK 12</span>
+                        <div>
+                            <div class="item-row-title">Lesson 8: Robot Dance Battle &amp; Light Show (My Original Lesson)</div>
+                            <p class="item-row-desc">Concurrency with <code>play music in background</code>, alternating front red LEDs, and clap-synced 15-second partner dance battles.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-clay">Authored Full Plan + 14 Slides</span></div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-row-main">
+                        <span class="item-row-index">WK 13</span>
+                        <div>
+                            <div class="item-row-title">Final Session: Lincoln St. Robotics Graduation Celebration</div>
+                            <p class="item-row-desc">10-minute build challenge, student robot demos, wrap-up Kahoot review, and end-of-semester celebration.</p>
+                        </div>
+                    </div>
+                    <div class="item-row-meta"><span class="badge badge-moss">My Role: Slides 13 to 15</span></div>
+                </div>
+            </div>
+
+            <!-- Practical Classroom Iteration + Skills Used -->
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.65rem;">Debugging &amp; Classroom Iterations</h3>
+                    <p style="font-size: 0.88rem;">
+                        Teaching kids robotics breaks fast if you don't plan for real hardware quirks. On Lesson 8 specifically, we built fixes straight into the slides and facilitation plan:
+                    </p>
+                    <ul class="resume-bullets">
+                        <li><strong>C-Block Placement:</strong> Kids put drive blocks <em>inside</em> <code>play music in background</code>, causing Edison to stall or misbehave, so we added a color-coded "inside vs. outside the mouth" debugging slide.</li>
+                        <li><strong>Visible LED Strobe:</strong> Switching left/right LEDs without a pause happens too fast for eyes to catch, so we standardized a <code>wait (0.2) seconds</code> step between flashes.</li>
+                        <li><strong>Preventing Desk Drops:</strong> Restricted linear moonwalks to <code>2 to 5 cm</code> and leaned on in-place 90°/360° spins inside masking-tape squares.</li>
+                        <li><strong>Noisy Room Clap Triggers:</strong> Added a quiet 3-2-1 countdown (or a 1-second startup delay) so pressing the triangle button didn't prematurely fire <code>wait until &lt;clap detected&gt;</code>.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.65rem;">Professional &amp; Technical Skills Used</h3>
+                    <div style="margin-bottom: 0.85rem;">
+                        <div class="mono" style="font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 0.35rem;">HARDWARE &amp; CODING PLATFORMS</div>
+                        <div class="pill-list">
+                            <span class="badge">Edison V2 / V3 Robots</span>
+                            <span class="badge">EdScratch</span>
+                            <span class="badge">EdComm Audio &amp; USB Cables</span>
+                            <span class="badge">IR Obstacle &amp; Clap Sensors</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 0.85rem;">
+                        <div class="mono" style="font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 0.35rem;">AGILE PM, DOCS &amp; PRESENTATIONS</div>
+                        <div class="pill-list">
+                            <span class="badge">Microsoft Teams</span>
+                            <span class="badge">Microsoft Planner (Kanban)</span>
+                            <span class="badge">Teams Whiteboard</span>
+                            <span class="badge">PowerPoint &amp; Google Slides</span>
+                            <span class="badge">Microsoft Word</span>
+                            <span class="badge">Kahoot</span>
+                            <span class="badge">24"×36" Print Poster</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="mono" style="font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 0.35rem;">FACILITATION &amp; STANDARDS</div>
+                        <div class="pill-list">
+                            <span class="badge badge-moss">Indiana CS Standards (3 to 5)</span>
+                            <span class="badge badge-moss">Youth Facilitation</span>
+                            <span class="badge badge-moss">1-on-1 Live Debugging</span>
+                            <span class="badge badge-moss">Client Communication</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DELIVERABLES & ARTIFACTS -->
+        <section id="deliverables" class="study-section" data-study-section="deliverables">
+            <div class="study-section-head">
+                <h2>4. Deliverables &amp; Artifacts</h2>
+                <span class="study-section-tag">Click any slide to expand · Real session plan &amp; deck files</span>
+            </div>
+
+            <!-- Real Lesson 8 Slides Gallery -->
+            <div class="gallery-grid" style="margin-bottom: 1.5rem;">
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/lesson8/Slide1.PNG" data-lightbox-caption="Slide 1: Lesson 8 Title - Robot Dance Battle &amp; Light Show">
+                        <img src="../img/case-study/lesson8/Slide1.PNG" alt="Lesson 8 title slide">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Slide 01 · Title &amp; Hook</h4>
+                        <p>Introduces movement + music + LEDs as one combined choreography challenge.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/lesson8/Slide5.PNG" data-lightbox-caption="Slide 5: Normal Music (Wait) vs. Background Music (Concurrency)">
+                        <img src="../img/case-study/lesson8/Slide5.PNG" alt="Slide comparing sequential vs background music blocks">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Slide 05 · Concurrency Concept</h4>
+                        <p>Visualizes why notes go inside the C-shaped background music block.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/lesson8/Slide6.PNG" data-lightbox-caption="Slide 6: Disco Strobe Pattern using LEDs and 0.2s wait">
+                        <img src="../img/case-study/lesson8/Slide6.PNG" alt="Slide showing LED disco strobe pattern">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Slide 06 · LED Strobe Pattern</h4>
+                        <p>Alternates Edison's left/right red LEDs inside a repeat loop.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/lesson8/Slide9.PNG" data-lightbox-caption="Slide 9: Code Reading Prediction Challenge">
+                        <img src="../img/case-study/lesson8/Slide9.PNG" alt="Slide showing code reading prediction challenge">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Slide 09 · Code Prediction</h4>
+                        <p>Students trace loop counts and background timing before downloading.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/lesson8/Slide10.PNG" data-lightbox-caption="Slide 10: Activity 1 - 10-Minute Disco Spin Warm-Up">
+                        <img src="../img/case-study/lesson8/Slide10.PNG" alt="Slide showing Activity 1 Disco Spin Warm-Up">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Slide 10 · Activity 1 Warm-Up</h4>
+                        <p>Step-by-step build pairing a 4-note tune with 90° alternating spins.</p>
+                    </div>
+                </article>
+
+                <article class="artifact-card">
+                    <button type="button" class="artifact-thumb" data-lightbox-src="../img/case-study/lesson8/Slide12.PNG" data-lightbox-caption="Slide 12: Troubleshooting &amp; Fixes - Debug Your Dance">
+                        <img src="../img/case-study/lesson8/Slide12.PNG" alt="Slide showing 3-step student debugging guide">
+                    </button>
+                    <div class="artifact-meta">
+                        <h4>Slide 12 · Debug Your Dance</h4>
+                        <p>Self-check guide for the 3 bugs kids hit most on the floor.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Code Snippet + Feedback + Downloads -->
+            <div class="grid-2">
+                <div class="card">
+                    <h4 style="font-size: 0.98rem; margin-bottom: 0.65rem;">Lesson 8 EdScratch Logic Pattern (Activity 2)</h4>
+                    <pre class="code-snippet"><code><span class="kw">Start</span>
+<span class="fn">wait until</span> &lt;clap detected&gt;          <span class="cm">// DJ sync trigger</span>
+<span class="fn">set music tempo</span> [fast]
+
+<span class="kw">play music in background</span> {          <span class="cm">// Runs concurrently</span>
+    play a [quarter] [E] [-]
+    play a [quarter] [G] [-]
+    play a [quarter] [A] [-]
+    play a [quarter] [G] [-]
+}
+
+<span class="kw">repeat (4) times</span> {                  <span class="cm">// Executes while music plays</span>
+    turn left LED [on] · turn right LED [off]
+    spin right (90) degrees at speed (7)
+    wait (0.2) seconds
+    turn left LED [off] · turn right LED [on]
+    spin left (90) degrees at speed (7)
+}</code></pre>
+                    <div class="pill-list" style="margin-top: 0.9rem;">
+                        <a href="../assets/Lesson8_Session_Plan.docx" download class="btn btn-subtle btn-sm">Download Session Plan (.docx)</a>
+                        <a href="../assets/Lesson8_Robot_Dance_Battle_Slides.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Open Full 14-Slide PDF ↗</a>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="quote-card">
+                        <blockquote>
+                            "John did really well at explaining coding/robotics concepts to the students and presenting slides. He worked well with the students, assisting them when they needed help. He got his assignments done on time and generally responded quickly to Team's messages."
+                        </blockquote>
+                        <cite>Teach IT Team Lead Evaluation (Week 14 Review, Fall 2026)</cite>
+                    </div>
+
+                    <div class="card-soft">
+                        <span class="badge badge-moss" style="margin-bottom: 0.5rem;">End-of-Year Showcase</span>
+                        <h4 style="font-size: 0.98rem; margin-bottom: 0.35rem;">24"×36" Printed Poster &amp; Graduation Celebration</h4>
+                        <p style="font-size: 0.86rem;">
+                            Summarized our Lincoln Street Robotics mission, weekly sprint deliverables, and lessons learned for the Fall 2026 Serve IT showcase, alongside our Week 13 student graduation demos and Kahoot wrap-up.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FINAL REFLECTION -->
+        <section id="reflection" class="study-section" data-study-section="reflection">
+            <div class="study-section-head">
+                <h2>5. Final Reflection</h2>
+                <span class="study-section-tag">Honest takeaways from the semester</span>
+            </div>
+
+            <div class="reflection-grid">
+                <article class="reflection-card">
+                    <h4>What I Learned</h4>
+                    <p>
+                        What surprised me most this semester was how invested the kids got once the robot did the first thing they coded. Even students who finished the main activity early didn't walk away; they kept tweaking notes, changing turn angles, and challenging their friends' robots. Watching them stay curious showed me how much better hands-on hardware works than lecturing from slides.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Challenges Encountered &amp; How We Handled Them</h4>
+                    <p>
+                        The hardest part was explaining concepts like loops, background music concurrency, and sensor waits to 8-to-11-year-olds with very different attention spans and skill levels. Room noise could also trip clap sensors early, and long drive distances sent robots off desks. We fixed this by building visual debugging slides (like inside vs. outside the C-block), keeping drives to 2 to 5 cm, and testing robots and cables before kids arrived.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>What I Would Improve</h4>
+                    <p>
+                        If I ran this curriculum again, I would print a laminated 1-page debugging cheat sheet for each table showing the most common EdScratch fixes (like inside vs. outside the C-block and cable volume settings) so students don't have to wait for an instructor when they hit a simple snag. I'd also build tighter extension challenges right into every deck for kids who finish early.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Team Communication Lessons</h4>
+                    <p>
+                        My teammates showed up ready to teach with good energy every single week, which made a huge difference when a room got chaotic. Using Teams Planner and 2-week sprints kept everyone clear on who owned which slides, and reinforced how much smoother club shifts run when everyone shares status updates early and checks in before session day.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Ethical Considerations</h4>
+                    <p>
+                        Working with elementary kids at a community club means taking safety and privacy seriously. Everyone on our team cleared background checks before going on-site, and in our public portfolio work we never included kids' names, faces, or identifiable photos. Using EdScratch also meant students didn't need personal logins or emails, so no student data was collected.
+                    </p>
+                </article>
+
+                <article class="reflection-card">
+                    <h4>Technical Growth</h4>
+                    <p>
+                        Having to explain concurrency (<code>play music in background</code>), event triggers (<code>wait until</code>), and sensor checks to third graders forced me to simplify how I think about code. When you can explain why a program blocks or why an LED blinks too fast to see in plain English, you understand how it works a lot better yourself and spot bugs faster.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--outline-base);">
+            <a href="../case-studies.html" class="btn btn-subtle">← All Case Studies</a>
+            <div style="display: flex; gap: 0.65rem;">
+                <a href="../projects.html" class="btn btn-subtle">Technical Projects</a>
+                <a href="../contact.html" class="btn btn-primary">Get in Touch →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>© 2026 John Kakareka · Indiana University Bloomington</div>
+            <div class="footer-links">
+                <a href="mailto:Jdkakare@iu.edu">Jdkakare@iu.edu</a>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="../resume.html">Resume</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide Lightbox Modal -->
+    <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Slide preview">
+            <div class="modal-head">
+                <span class="mono" style="font-size: 0.8rem;" id="lightboxCaption">Slide Preview</span>
+                <button type="button" class="btn btn-subtle btn-sm" id="lightboxClose">Close (Esc)</button>
+            </div>
+            <div class="lightbox-stage">
+                <img id="lightboxImg" src="" alt="Expanded slide view">
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-subtle btn-sm" id="lightboxPrev">← Previous</button>
+                <span class="mono" id="lightboxCounter">1 / 6</span>
+                <button type="button" class="btn btn-subtle btn-sm" id="lightboxNext">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette Modal -->
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+        <div class="modal-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to page, case study section, or action..." autocomplete="off">
+            <div class="cmd-list" id="cmdList"></div>
+        </div>
+    </div>
+
+    <script src="../js/frappe-charts.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

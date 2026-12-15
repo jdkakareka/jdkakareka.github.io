@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>Contact | John Kakareka</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">JK</span>
+                <span class="brand-name">John Kakareka</span>
+                <span class="brand-status">bloomington, in</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="case-studies.html" class="nav-link">Case Studies <span class="nav-count">1</span></a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cmd-trigger" data-open-cmd aria-label="Open quick jump menu">
+                    <span>Jump</span>
+                    <span class="kbd">Ctrl K</span>
+                </button>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="nav-external">GitHub ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <header class="page-header">
+            <div>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Contact</span>
+                </div>
+                <h1 class="page-title">Contact</h1>
+                <p class="lead">
+                    Reach out directly about 2027 engineering/security roles, Teach IT work, or technical projects.
+                </p>
+            </div>
+        </header>
+
+        <section class="contact-grid">
+            <div class="card">
+                <h2 class="serif-heading" style="font-size: 1.25rem; margin-bottom: 1rem;">Direct Channels</h2>
+
+                <div class="contact-channel">
+                    <div>
+                        <div class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">EMAIL</div>
+                        <a href="mailto:Jdkakare@iu.edu" class="text-link">Jdkakare@iu.edu</a>
+                    </div>
+                    <button type="button" class="btn btn-subtle btn-sm" data-copy="Jdkakare@iu.edu">Copy</button>
+                </div>
+
+                <div class="contact-channel">
+                    <div>
+                        <div class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">LINKEDIN</div>
+                        <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer" class="text-link">linkedin.com/in/johnkakareka ↗</a>
+                    </div>
+                    <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Open</a>
+                </div>
+
+                <div class="contact-channel" style="margin-bottom: 0;">
+                    <div>
+                        <div class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">GITHUB</div>
+                        <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="text-link">github.com/jdkakareka ↗</a>
+                    </div>
+                    <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Open</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="serif-heading" style="font-size: 1.25rem; margin-bottom: 0.45rem;">Draft an Email</h2>
+                <p style="font-size: 0.86rem; margin-bottom: 1.15rem;">
+                    Composes a message directly in your mail client to <code>Jdkakare@iu.edu</code> (no third-party form backend required).
+                </p>
+
+                <form id="mailtoForm">
+                    <div style="margin-bottom: 0.9rem;">
+                        <label for="contactName" class="mono" style="display: block; font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 0.3rem;">YOUR NAME</label>
+                        <input id="contactName" type="text" class="search-input" style="height: 38px;" placeholder="Jane Doe" required>
+                    </div>
+
+                    <div style="margin-bottom: 0.9rem;">
+                        <label for="contactSubject" class="mono" style="display: block; font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 0.3rem;">SUBJECT</label>
+                        <input id="contactSubject" type="text" class="search-input" style="height: 38px;" placeholder="SWE / Security Opportunity" required>
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <label for="contactBody" class="mono" style="display: block; font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 0.3rem;">MESSAGE</label>
+                        <textarea id="contactBody" rows="4" class="search-input" style="height: auto; padding: 0.65rem 0.75rem;" placeholder="Write your message..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Open Email Draft →</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>© 2026 John Kakareka · Indiana University Bloomington</div>
+            <div class="footer-links">
+                <a href="mailto:Jdkakare@iu.edu">Jdkakare@iu.edu</a>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+        <div class="modal-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to page, case study section, or action..." autocomplete="off">
+            <div class="cmd-list" id="cmdList"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

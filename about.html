@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:;">
+    <title>About | John Kakareka</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">JK</span>
+                <span class="brand-name">John Kakareka</span>
+                <span class="brand-status">bloomington, in</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="case-studies.html" class="nav-link">Case Studies <span class="nav-count">1</span></a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="cmd-trigger" data-open-cmd aria-label="Open quick jump menu">
+                    <span>Jump</span>
+                    <span class="kbd">Ctrl K</span>
+                </button>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer" class="nav-external">GitHub ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <header class="page-header">
+            <div>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>About</span>
+                </div>
+                <h1 class="page-title">About Me</h1>
+                <p class="lead">
+                    CS student at Indiana University focusing on cybersecurity, systems engineering, and AI tooling. Looking for 2027 full-time and internship roles where I can build practical infrastructure and solve real problems.
+                </p>
+            </div>
+            <div class="page-actions">
+                <a href="resume.html" class="btn btn-primary">View Resume</a>
+                <a href="contact.html" class="btn btn-subtle">Contact Me</a>
+            </div>
+        </header>
+
+        <section class="section-block grid-2">
+            <div class="card">
+                <h2 class="serif-heading" style="font-size: 1.25rem; margin-bottom: 0.75rem;">Who I Am &amp; What I Like Building</h2>
+                <p style="font-size: 0.92rem;">
+                    I'm pursuing a B.S. in Computer Science (Expected May 2027) with a specialization in Cybersecurity and a minor in Business at Indiana University Bloomington. I'm from the Chicago area and split my time between coursework, security side projects, and community teaching.
+                </p>
+                <p style="font-size: 0.92rem;">
+                    Most of the projects I enjoy involve networking, security, and systems: wiring an Azure Cowrie honeypot into a physical UDP light board, locking down home-lab VMs behind Tailscale, or building multi-agent workflows where custom API tools actually run reliably (like during my Summer 2026 internship at Cobalt Meridian Advisory).
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="serif-heading" style="font-size: 1.25rem; margin-bottom: 0.75rem;">Kinds of Work I Want to Do</h2>
+                <p style="font-size: 0.92rem;">
+                    Heading toward graduation in 2027, I'm targeting roles in:
+                </p>
+                <ul class="resume-bullets" style="margin-bottom: 1rem;">
+                    <li><strong>Software &amp; Systems Engineering:</strong> Backend services, network telemetry, concurrency, and reliable CLI/infrastructure tools in Python, Java, or C.</li>
+                    <li><strong>Cybersecurity &amp; Detection Engineering:</strong> Threat monitoring, log pipelines, vulnerability checking, and zero-trust network architecture.</li>
+                    <li><strong>Applied AI Systems:</strong> Multi-agent orchestration, custom API/tool integration, and debugging real agent pipelines.</li>
+                </ul>
+                <div class="pill-list">
+                    <a href="case-studies/teachit-fall-2026.html" class="badge badge-moss">Teach IT Case Study →</a>
+                    <a href="projects.html" class="badge">Technical Projects →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-header">
+                <h2>Technical Strengths &amp; Community</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="card-soft">
+                    <span class="badge badge-moss" style="margin-bottom: 0.65rem;">01 · Security &amp; Telemetry</span>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Practical Defense</h3>
+                    <p style="font-size: 0.87rem;">
+                        Cowrie JSON log parsing, MITRE ATT&amp;CK mapping, PBKDF2/HMAC-SHA256 hashing, Tailscale zero-trust networking, and iptables NAT routing.
+                    </p>
+                </div>
+
+                <div class="card-soft">
+                    <span class="badge badge-clay" style="margin-bottom: 0.65rem;">02 · Systems &amp; AI</span>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">End-to-End Integration</h3>
+                    <p style="font-size: 0.87rem;">
+                        Python, Java, C/Unix, SQL, Docker, Azure VPS, and multi-agent Claude orchestration with custom tools and REST APIs.
+                    </p>
+                </div>
+
+                <div class="card-soft">
+                    <span class="badge" style="margin-bottom: 0.65rem;">03 · Teaching &amp; Leadership</span>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem;">Clear Communication</h3>
+                    <p style="font-size: 0.87rem;">
+                        Two semesters in IU's Teach IT clinic teaching youth at Boys &amp; Girls Clubs, plus experience supervising 10 lifeguards at Lifetime Inc and serving as Student Government VP.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>© 2026 John Kakareka · Indiana University Bloomington</div>
+            <div class="footer-links">
+                <a href="mailto:Jdkakare@iu.edu">Jdkakare@iu.edu</a>
+                <a href="https://github.com/jdkakareka" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/johnkakareka" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+        <div class="modal-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to page, case study section, or action..." autocomplete="off">
+            <div class="cmd-list" id="cmdList"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

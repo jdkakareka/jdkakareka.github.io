@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Honeypot RGB Threat Board Architecture">
+  <rect width="640" height="400" rx="12" fill="#1F2421"/>
+  <rect x="20" y="20" width="600" height="360" rx="8" fill="#252C28" stroke="#36403A"/>
+  <text x="40" y="54" fill="#95D5B2" font-family="monospace" font-size="13" font-weight="600">LIGHTUP HONEYPOT // REAL-TIME UDP THREAT BOARD</text>
+
+  <!-- Node 1: Internet Botnets -->
+  <rect x="40" y="88" width="150" height="84" rx="8" fill="#2F3833" stroke="#B85D3B" stroke-width="1.5"/>
+  <text x="115" y="120" fill="#F7F5F0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Public Scanners</text>
+  <text x="115" y="142" fill="#B5BEB8" font-family="monospace" font-size="11" text-anchor="middle">SSH/Telnet :22/:23</text>
+
+  <!-- Arrow 1 -->
+  <line x1="190" y1="130" x2="238" y2="130" stroke="#B85D3B" stroke-width="2"/>
+  <polygon points="238,125 248,130 238,135" fill="#B85D3B"/>
+
+  <!-- Node 2: Azure VPS -->
+  <rect x="248" y="80" width="164" height="100" rx="8" fill="#2D4A3E" stroke="#52796F" stroke-width="1.5"/>
+  <text x="330" y="110" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Azure Linux VPS</text>
+  <text x="330" y="132" fill="#D8E2DC" font-family="monospace" font-size="11" text-anchor="middle">iptables NAT → :2222</text>
+  <text x="330" y="152" fill="#95D5B2" font-family="monospace" font-size="11" text-anchor="middle">Cowrie JSON Stream</text>
+
+  <!-- Arrow 2 -->
+  <line x1="412" y1="130" x2="460" y2="130" stroke="#95D5B2" stroke-width="2"/>
+  <polygon points="460,125 470,130 460,135" fill="#95D5B2"/>
+
+  <!-- Node 3: Local Bridge -->
+  <rect x="470" y="88" width="130" height="84" rx="8" fill="#2F3833" stroke="#52796F" stroke-width="1.5"/>
+  <text x="535" y="118" fill="#F7F5F0" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Python Bridge</text>
+  <text x="535" y="138" fill="#B5BEB8" font-family="monospace" font-size="10.5" text-anchor="middle">MITRE ATT&amp;CK</text>
+  <text x="535" y="154" fill="#B5BEB8" font-family="monospace" font-size="10.5" text-anchor="middle">20B ptReal UDP</text>
+
+  <!-- Arrow Down to 10 Panels -->
+  <line x1="535" y1="172" x2="535" y2="218" stroke="#F4A261" stroke-width="2"/>
+  <polygon points="530,218 535,228 540,218" fill="#F4A261"/>
+
+  <!-- 10 Panel LED Array -->
+  <rect x="40" y="232" width="560" height="122" rx="8" fill="#181C1A" stroke="#36403A"/>
+  <text x="56" y="258" fill="#B5BEB8" font-family="monospace" font-size="11">10-PANEL PHYSICAL THREAT MATRIX (UDP :4003 · XOR CHECKSUM)</text>
+
+  <g transform="translate(56, 276)">
+    <rect x="0" y="0" width="44" height="52" rx="6" fill="#008CFF" fill-opacity="0.25" stroke="#008CFF"/>
+    <text x="22" y="24" fill="#90D5FF" font-family="monospace" font-size="11" text-anchor="middle">01</text>
+    <text x="22" y="40" fill="#90D5FF" font-family="monospace" font-size="8.5" text-anchor="middle">PROBE</text>
+
+    <rect x="54" y="0" width="44" height="52" rx="6" fill="#FF3B3B" fill-opacity="0.28" stroke="#FF4D4D"/>
+    <text x="76" y="24" fill="#FFA8A8" font-family="monospace" font-size="11" text-anchor="middle">02</text>
+    <text x="76" y="40" fill="#FFA8A8" font-family="monospace" font-size="8.5" text-anchor="middle">BREACH</text>
+
+    <rect x="108" y="0" width="44" height="52" rx="6" fill="#B554FF" fill-opacity="0.25" stroke="#B554FF"/>
+    <text x="130" y="24" fill="#E0B3FF" font-family="monospace" font-size="11" text-anchor="middle">03</text>
+    <text x="130" y="40" fill="#E0B3FF" font-family="monospace" font-size="8.5" text-anchor="middle">EXEC</text>
+
+    <rect x="162" y="0" width="44" height="52" rx="6" fill="#28A745" fill-opacity="0.28" stroke="#34D058"/>
+    <text x="184" y="24" fill="#9AE6B4" font-family="monospace" font-size="11" text-anchor="middle">04</text>
+    <text x="184" y="40" fill="#9AE6B4" font-family="monospace" font-size="8.5" text-anchor="middle">STAGE</text>
+
+    <rect x="216" y="0" width="44" height="52" rx="6" fill="#FF8C00" fill-opacity="0.28" stroke="#FFA00A"/>
+    <text x="238" y="24" fill="#FFD08A" font-family="monospace" font-size="11" text-anchor="middle">05</text>
+    <text x="238" y="40" fill="#FFD08A" font-family="monospace" font-size="8.5" text-anchor="middle">PIVOT</text>
+
+    <rect x="270" y="0" width="44" height="52" rx="6" fill="#008CFF" fill-opacity="0.25" stroke="#008CFF"/>
+    <text x="292" y="24" fill="#90D5FF" font-family="monospace" font-size="11" text-anchor="middle">06</text>
+    <text x="292" y="40" fill="#90D5FF" font-family="monospace" font-size="8.5" text-anchor="middle">PROBE</text>
+
+    <rect x="324" y="0" width="44" height="52" rx="6" fill="#FF3B3B" fill-opacity="0.28" stroke="#FF4D4D"/>
+    <text x="346" y="24" fill="#FFA8A8" font-family="monospace" font-size="11" text-anchor="middle">07</text>
+    <text x="346" y="40" fill="#FFA8A8" font-family="monospace" font-size="8.5" text-anchor="middle">BREACH</text>
+
+    <rect x="378" y="0" width="44" height="52" rx="6" fill="#252C28" stroke="#3E4943"/>
+    <text x="400" y="24" fill="#737E77" font-family="monospace" font-size="11" text-anchor="middle">08</text>
+    <text x="400" y="40" fill="#737E77" font-family="monospace" font-size="8.5" text-anchor="middle">IDLE</text>
+
+    <rect x="432" y="0" width="44" height="52" rx="6" fill="#252C28" stroke="#3E4943"/>
+    <text x="454" y="24" fill="#737E77" font-family="monospace" font-size="11" text-anchor="middle">09</text>
+    <text x="454" y="40" fill="#737E77" font-family="monospace" font-size="8.5" text-anchor="middle">IDLE</text>
+
+    <rect x="486" y="0" width="44" height="52" rx="6" fill="#252C28" stroke="#3E4943"/>
+    <text x="508" y="24" fill="#737E77" font-family="monospace" font-size="11" text-anchor="middle">10</text>
+    <text x="508" y="40" fill="#737E77" font-family="monospace" font-size="8.5" text-anchor="middle">IDLE</text>
+  </g>
+</svg>
