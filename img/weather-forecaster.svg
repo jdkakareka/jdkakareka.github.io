@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Weather Forecaster Java Swing Dashboard">
+  <rect width="640" height="400" rx="12" fill="#F3F0E7"/>
+  <rect x="20" y="20" width="600" height="360" rx="8" fill="#FFFFFF" stroke="#DDD5C9"/>
+  <text x="40" y="52" fill="#2D4A3E" font-family="monospace" font-size="13" font-weight="600">WEATHER FORECASTER // JAVA SWING + REST API</text>
+  <rect x="498" y="34" width="102" height="24" rx="12" fill="#E9EFEA" stroke="#2D4A3E"/>
+  <text x="549" y="50" fill="#2D4A3E" font-family="monospace" font-size="10.5" font-weight="600" text-anchor="middle">API 200 OK</text>
+
+  <!-- Current Weather Card -->
+  <rect x="40" y="76" width="220" height="124" rx="8" fill="#FCFBF8" stroke="#DDD5C9"/>
+  <text x="58" y="102" fill="#737E77" font-family="monospace" font-size="11">BLOOMINGTON, IN</text>
+  <text x="58" y="148" fill="#1F2421" font-family="sans-serif" font-size="38" font-weight="700">64°F</text>
+  <text x="58" y="176" fill="#2D4A3E" font-family="sans-serif" font-size="12.5" font-weight="600">Clear · Humidity 48%</text>
+
+  <!-- Metrics Grid -->
+  <rect x="276" y="76" width="154" height="56" rx="8" fill="#FCFBF8" stroke="#DDD5C9"/>
+  <text x="292" y="98" fill="#737E77" font-family="monospace" font-size="10.5">WIND SPEED</text>
+  <text x="292" y="119" fill="#1F2421" font-family="sans-serif" font-size="16" font-weight="600">8 mph NW</text>
+
+  <rect x="446" y="76" width="154" height="56" rx="8" fill="#FCFBF8" stroke="#DDD5C9"/>
+  <text x="462" y="98" fill="#737E77" font-family="monospace" font-size="10.5">PRECIPITATION</text>
+  <text x="462" y="119" fill="#B85D3B" font-family="sans-serif" font-size="16" font-weight="600">10% Chance</text>
+
+  <rect x="276" y="144" width="324" height="56" rx="8" fill="#FCFBF8" stroke="#DDD5C9"/>
+  <text x="292" y="166" fill="#737E77" font-family="monospace" font-size="10.5">ENDPOINT</text>
+  <text x="292" y="186" fill="#2D4A3E" font-family="monospace" font-size="11.5">GET /v1/forecast?days=7&amp;units=imperial</text>
+
+  <!-- 7-Day Trend Chart -->
+  <rect x="40" y="218" width="560" height="140" rx="8" fill="#FCFBF8" stroke="#DDD5C9"/>
+  <text x="58" y="242" fill="#737E77" font-family="monospace" font-size="11">7-DAY TEMPERATURE TREND</text>
+
+  <polyline fill="none" stroke="#B85D3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+    points="76,304 156,288 236,274 316,292 396,266 476,280 556,296"/>
+  <circle cx="76" cy="304" r="4.5" fill="#2D4A3E"/>
+  <circle cx="156" cy="288" r="4.5" fill="#2D4A3E"/>
+  <circle cx="236" cy="274" r="4.5" fill="#2D4A3E"/>
+  <circle cx="316" cy="292" r="4.5" fill="#2D4A3E"/>
+  <circle cx="396" cy="266" r="4.5" fill="#B85D3B"/>
+  <circle cx="476" cy="280" r="4.5" fill="#2D4A3E"/>
+  <circle cx="556" cy="296" r="4.5" fill="#2D4A3E"/>
+
+  <text x="76" y="338" fill="#737E77" font-family="monospace" font-size="10.5" text-anchor="middle">MON 62°</text>
+  <text x="156" y="338" fill="#737E77" font-family="monospace" font-size="10.5" text-anchor="middle">TUE 65°</text>
+  <text x="236" y="338" fill="#737E77" font-family="monospace" font-size="10.5" text-anchor="middle">WED 68°</text>
+  <text x="316" y="338" fill="#737E77" font-family="monospace" font-size="10.5" text-anchor="middle">THU 64°</text>
+  <text x="396" y="338" fill="#B85D3B" font-family="monospace" font-size="10.5" text-anchor="middle">FRI 71°</text>
+  <text x="476" y="338" fill="#737E77" font-family="monospace" font-size="10.5" text-anchor="middle">SAT 67°</text>
+  <text x="556" y="338" fill="#737E77" font-family="monospace" font-size="10.5" text-anchor="middle">SUN 63°</text>
+</svg>
